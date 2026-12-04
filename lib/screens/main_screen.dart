@@ -33,14 +33,12 @@ class _MainScreenState extends State<MainScreen> {
         index: _currentIndex,
         children: [
           const ShopScreen(),
-
           const CartScreen(),
-
           ProfileScreen(onLogout: _logout),
         ],
       ),
 
-      // Navigation flottante personnalisée
+      // Navigation flottante compacte
       bottomNavigationBar: _buildNavigationBar(),
     );
   }
@@ -53,19 +51,22 @@ class _MainScreenState extends State<MainScreen> {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 550),
           child: Container(
-            margin: const EdgeInsets.fromLTRB(20, 8, 20, 14),
-            padding: const EdgeInsets.all(8),
+            margin: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+            padding: const EdgeInsets.all(5),
+
             decoration: BoxDecoration(
               color: AppTheme.primary,
-              borderRadius: BorderRadius.circular(28),
+              borderRadius: BorderRadius.circular(22),
+
               boxShadow: [
                 BoxShadow(
-                  color: AppTheme.primary.withValues(alpha: 0.22),
-                  blurRadius: 24,
-                  offset: const Offset(0, 8),
+                  color: AppTheme.primary.withValues(alpha: 0.18),
+                  blurRadius: 16,
+                  offset: const Offset(0, 5),
                 ),
               ],
             ),
+
             child: Row(
               children: [
                 _buildNavItem(
@@ -109,10 +110,12 @@ class _MainScreenState extends State<MainScreen> {
         button: true,
         selected: isSelected,
         label: label,
+
         child: Material(
           color: Colors.transparent,
+
           child: InkWell(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(16),
 
             onTap: () {
               setState(() {
@@ -123,47 +126,60 @@ class _MainScreenState extends State<MainScreen> {
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 300),
               curve: Curves.easeOutCubic,
-              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+
+              constraints: const BoxConstraints(minHeight: 48),
+
+              padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 4),
 
               decoration: BoxDecoration(
                 color: isSelected
                     ? Colors.white.withValues(alpha: 0.12)
                     : Colors.transparent,
-                borderRadius: BorderRadius.circular(20),
+
+                borderRadius: BorderRadius.circular(16),
               ),
 
               child: Column(
                 mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+
                 children: [
                   AnimatedSwitcher(
                     duration: const Duration(milliseconds: 250),
+
                     child: Icon(
                       isSelected ? activeIcon : icon,
                       key: ValueKey(isSelected),
-                      size: 24,
+                      size: 20,
+
                       color: isSelected ? _champagne : Colors.white60,
                     ),
                   ),
 
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 3),
 
                   Text(
                     label,
+
                     style: GoogleFonts.manrope(
-                      fontSize: 11,
+                      fontSize: 10,
+
                       fontWeight: isSelected
                           ? FontWeight.w800
                           : FontWeight.w500,
+
                       color: isSelected ? Colors.white : Colors.white60,
                     ),
                   ),
 
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 3),
 
                   AnimatedContainer(
                     duration: const Duration(milliseconds: 300),
-                    width: isSelected ? 18 : 0,
-                    height: 3,
+
+                    width: isSelected ? 14 : 0,
+                    height: 2,
+
                     decoration: BoxDecoration(
                       color: _champagne,
                       borderRadius: BorderRadius.circular(10),
