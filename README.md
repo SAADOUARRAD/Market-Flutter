@@ -428,7 +428,7 @@ Les deux comptes suivants permettent de tester l'application.
 
 | Identifiant | Mot de passe |
 |---|---|
-| user1 | Market2026Test1! |
+| user1 | user1234 |
 | user2 | Market2026Test2! |
 
 Ces comptes sont exclusivement destinés à la démonstration
