@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "825802323982",
+    "project_id": "market-tp2",
+    "storage_bucket": "market-tp2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:825802323982:android:8174b5dd32cbee4226245f",
+        "android_client_info": {
+          "package_name": "ma.emsi.market"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDSpjB6FOqF9q1nO7xce6iSJYqx_fu-Pe8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

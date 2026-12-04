@@ -1,0 +1,18 @@
+# MARKET - AI Backend
+# Python 3.12.10
+
+# PyTorch CPU
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu
+
+# Artificial Intelligence
+transformers==5.26.0
+
+# REST API
+fastapi==0.165.1
+uvicorn==0.55.0
+python-multipart==0.0.34
+
+# Image processing
+pillow==13.0.0
